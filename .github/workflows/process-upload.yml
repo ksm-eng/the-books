@@ -1,0 +1,93 @@
+# upload 폴더에 그림/영상을 올리면 자동으로 표지·내지로 바꿔서 사이트에 반영해요.
+# 하는 일: tools/process_media.py 실행 → covers/, pages/ 갱신 → 원본은 upload/에서 삭제 → main에 저장
+name: upload 폴더 자동 처리
+
+on:
+  push:
+    branches: [main]
+    paths: ['upload/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: process-upload
+  cancel-in-progress: false
+
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 올린 파일 살펴보기
+        id: scan
+        run: |
+          shopt -s nocasematch
+          imgs=0; pages=0; vids=0
+          while IFS= read -r f; do
+            case "$f" in
+              *.png|*.jpg|*.jpeg|*.webp)
+                imgs=$((imgs+1))
+                if [[ "$(basename "$f")" =~ L[1-9][\ _-]?[0-9]{3}[\ _-]*(p|page)?[\ _-]?[0-9]{1,2} ]]; then pages=$((pages+1)); fi ;;
+              *.mp4|*.mov|*.webm|*.m4v) vids=$((vids+1)) ;;
+            esac
+          done < <(find upload -type f 2>/dev/null)
+          echo "imgs=$imgs pages=$pages vids=$vids"
+          echo "count=$((imgs+vids))" >> "$GITHUB_OUTPUT"
+          echo "pages=$pages" >> "$GITHUB_OUTPUT"
+          echo "vids=$vids" >> "$GITHUB_OUTPUT"
+
+      - name: 필요한 프로그램 설치
+        if: steps.scan.outputs.count != '0'
+        run: |
+          pip install --quiet pillow
+          if [ "${{ steps.scan.outputs.pages }}" != "0" ]; then
+            pip install --quiet "rembg[cpu]" opencv-python-headless
+          fi
+          if [ "${{ steps.scan.outputs.vids }}" != "0" ] && ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+
+      - name: 그림 처리
+        if: steps.scan.outputs.count != '0'
+        run: |
+          python tools/process_media.py . | tee result.json
+          python - <<'EOF'
+          import json, os
+          r = json.load(open('result.json'))
+          lines = ['## upload 폴더 처리 결과', '',
+                   f"- 바뀐 파일 {len(r['converted'])}개: {', '.join(r['converted']) or '없음'}",
+                   f"- 주인공이 움직이는 쪽 그림: {', '.join(r['with_motion']) or '없음'}",
+                   f"- 이름이 맞지 않아 그대로 둔 파일: {', '.join(r['not_matched']) or '없음'}",
+                   f"- 전체 표지 {r['covers']}개 · 내지 파일 {r['page_files']}개"]
+          open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write('\n'.join(lines) + '\n')
+          EOF
+          rm result.json
+
+      - name: 결과 저장
+        if: steps.scan.outputs.count != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A covers pages upload
+          if git diff --cached --quiet; then echo "바뀐 것이 없어요"; exit 0; fi
+          git commit -m "upload 폴더 자동 처리: 표지·내지 반영"
+          for i in 1 2 3; do
+            git pull --rebase --quiet origin main && git push origin HEAD:main && break
+            sleep 5
+          done
+
+      - name: 사이트 다시 만들기
+        if: steps.scan.outputs.count != '0'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent
