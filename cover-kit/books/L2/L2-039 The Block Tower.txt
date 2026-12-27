@@ -3,7 +3,7 @@ The Block Tower (L2-039) 그림 요청문 · 표지 1장 + 내지 9장
 순서: 표지 → 1쪽부터 차례대로. 한 대화에서 이어서 만드세요.
 
 [처음 한 번 붙여 넣을 글]
-이제부터 그림책 한 권의 표지와 쪽 그림을 차례로 만들 거예요. 모든 그림에서 주인공의 모습과 색을 똑같이 유지해 주세요. 그림에 글자는 넣지 마세요.
+이제부터 그림책 한 권의 표지와 쪽 그림을 차례로 만들 거예요. 모든 그림에서 주인공의 모습과 색을 똑같이 유지해 주세요. 표지에는 책 제목만 넣고, 쪽 그림에는 글자를 넣지 마세요.
 
 [표지] 파일 이름: L2-039.png
 Story: "The Block Tower". Main characters: Clara, Ben. Setting: in a playroom. Show this moment from the beginning of the story: Their tall tower wobbled and fell down. Match these details from the first page: "Clara and Ben played with blocks." Do not show the ending. Book cover image in this style: bright gouache painting with cheerful colors and lively, expressive kids. Square 1:1 image. Write the book title "The Block Tower" in big, bold, colorful, easy-to-read letters across the top of the picture, spelled exactly like that. Keep the main characters and the scene below the title, and keep everything well inside the edges. Apart from the title, do not include any other text, letters, numbers, logos or signatures. Keep it simple and clear for children aged 6 to 8.

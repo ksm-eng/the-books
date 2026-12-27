@@ -3,7 +3,7 @@ Postcards from Mexico City (L7-054) 그림 요청문 · 표지 1장 + 내지 22�
 순서: 표지 → 1쪽부터 차례대로. 한 대화에서 이어서 만드세요.
 
 [처음 한 번 붙여 넣을 글]
-이제부터 그림책 한 권의 표지와 쪽 그림을 차례로 만들 거예요. 모든 그림에서 주인공의 모습과 색을 똑같이 유지해 주세요. 그림에 글자는 넣지 마세요.
+이제부터 그림책 한 권의 표지와 쪽 그림을 차례로 만들 거예요. 모든 그림에서 주인공의 모습과 색을 똑같이 유지해 주세요. 표지에는 책 제목만 넣고, 쪽 그림에는 글자를 넣지 마세요.
 
 [표지] 파일 이름: L7-054.png
 Story: "Postcards from Mexico City". Main characters: Lucia, her abuela and her friend Jiwoo. Setting: Mexico City and Seoul. Show this moment from the beginning of the story: Lucia visited a new country where she did not understand the language. Match these details from the first page: "Lucia's mom grew up in Mexico. Lucia grew up in Seoul. This summer, Lucia was going to stay with her abuela, her grandmother, in Mexico City for a whole month. Before she left, her best friend, Jiwoo, gave her a packet…" Do not show the ending. Book cover image in this style: layered paper-cut collage with rich patterns and textures from the culture shown. Square 1:1 image. Write the book title "Postcards from Mexico City" in big, bold, colorful, easy-to-read letters across the top of the picture, spelled exactly like that. Keep the main characters and the scene below the title, and keep everything well inside the edges. Apart from the title, do not include any other text, letters, numbers, logos or signatures.

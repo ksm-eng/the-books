@@ -3,7 +3,7 @@ The Bat Who Was Afraid of the Dark (L7-035) 그림 요청문 · 표지 1장 + �
 순서: 표지 → 1쪽부터 차례대로. 한 대화에서 이어서 만드세요.
 
 [처음 한 번 붙여 넣을 글]
-이제부터 그림책 한 권의 표지와 쪽 그림을 차례로 만들 거예요. 모든 그림에서 주인공의 모습과 색을 똑같이 유지해 주세요. 그림에 글자는 넣지 마세요.
+이제부터 그림책 한 권의 표지와 쪽 그림을 차례로 만들 거예요. 모든 그림에서 주인공의 모습과 색을 똑같이 유지해 주세요. 표지에는 책 제목만 넣고, 쪽 그림에는 글자를 넣지 마세요.
 
 [표지] 파일 이름: L7-035.png
 Story: "The Bat Who Was Afraid of the Dark". Main characters: Pip, Dash and Grandma Bat. Setting: a big cave and the night sky. Show this moment from the beginning of the story: Pip was afraid of the dark and would not fly at night. Match these details from the first page: "Pip was a little brown bat. She lived in a big cave with a hundred other bats. In the day, the bats slept upside down, hanging from the ceiling by their feet. At night, they woke up and flew out to catch bugs." Do not show the ending. Book cover image in this style: detailed nature-journal watercolor with realistic fur, feathers and natural habitats. Square 1:1 image. Write the book title "The Bat Who Was Afraid of the Dark" in big, bold, colorful, easy-to-read letters across the top of the picture, spelled exactly like that. Keep the main characters and the scene below the title, and keep everything well inside the edges. Apart from the title, do not include any other text, letters, numbers, logos or signatures.
